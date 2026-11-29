@@ -61,12 +61,12 @@ App 和 Web 看到的是同一份資料，在一邊記帳，另一邊幾秒內�
 | | 📱 App | 💻 Web |
 |---|---|---|
 | 適合 | 隨手記一筆、拍照記帳、語音記帳 | 一次整理很多資料、看大張報表 |
-| 只有這裡有 | 自動記帳（iOS 捷徑、Android 截圖）、桌面小工具、App 鎖、農場種田畫面 | 比較報表、⌘K 命令面板、農場排行榜頁面 |
+| 只有這裡有 | 自動記帳（iOS 捷徑、Android 截圖）、通知記帳、桌面小工具、App 鎖、農場種田畫面 | 比較報表、⌘K 命令面板、農場排行榜頁面 |
 | 其他 | 記帳、帳戶、信用卡、投資、報表等大部分功能 | 同左，介面不同但資料互通 |
 
 Web 的「資料」整合分類、標籤、專案與[活動](./record/activities.md)；「報表」可切換和 App 共用的統計報表，以及 Web 專有的比較矩陣。登入與操作方式見[Web 版](./sync/web.md)。
 
-近期新增的操作說明包含[股票智慧加減碼](./invest/smart-dca.md)、[行事曆活動](./record/activities.md)、[多人分帳與訪客](./sync/split-ledger.md)，以及[農場許願](./farm/wishes.md)，均附示範截圖。
+近期新增的操作說明包含[通知記帳](./record/notification-entry.md)、[股票智慧加減碼](./invest/smart-dca.md)、[行事曆活動](./record/activities.md)、[多人分帳與訪客](./sync/split-ledger.md)，以及[農場許願](./farm/wishes.md)，均附示範截圖。
 
 ## 章節地圖
 
@@ -76,7 +76,7 @@ Web 的「資料」整合分類、標籤、專案與[活動](./record/activities
 |---|---|---|
 | 前言 | 安裝、登入、首次登入引導、手冊約定、功能導覽 | [安裝與登入](./preface/install-login.md) |
 | 準備 | 帳本、帳戶、分類、標籤、專案、預算、多幣種 | [帳本](./prepare/ledger.md) |
-| 記帳 | 記一筆、轉帳、週期性收支、[訂閱管理](./record/subscriptions.md)、分期、[存錢桶](./record/savings.md)、訂金尾款、交易範本、AI 記帳、自動記帳 | [記第一筆帳](./record/first-record.md) |
+| 記帳 | 記一筆、轉帳、週期性收支、[訂閱管理](./record/subscriptions.md)、分期、[存錢桶](./record/savings.md)、訂金尾款、交易範本、AI 記帳、自動記帳、[通知記帳](./record/notification-entry.md) | [記第一筆帳](./record/first-record.md) |
 | 信用卡 | 結帳日、繳款、帳單週期、回饋、刷卡建議 | [設定信用卡](./credit-card/setup.md) |
 | 投資 | 股票持股、定期定額、股利與已實現損益 | [股票持股](./invest/overview.md) |
 | 分析 | 統計報表、日曆、比較報表、年度回顧 | [統計報表](./analysis/statistics.md) |

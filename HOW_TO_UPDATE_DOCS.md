@@ -287,3 +287,23 @@ git push origin main
   - `prepare/currency-fx-opening-1.png`、`prepare/currency-fx-opening-2.png`、`prepare/account-picker-groups-1.png`
   - `more/appearance-entry-groups.png`、`credit-card/rewards-month-rows.png`、`credit-card/rewards-month-sections.png`
 - 已於 2026-11-26 建置並部署至 Cloudflare Pages 專案 `tallycheck-manual` 的 `main`，正式網址 `https://tallycheck-manual.pages.dev`，本次部署網址 `https://991c437f.tallycheck-manual.pages.dev`；已提交本機 commit，未 push。
+
+### 2026-11-29：同步 4.4.0（通知記帳、報表包含／排除、農場與稱號）
+
+- 對照 App `docs/changes/` 的 `2026-11-28-notification-entry-*`（P1～P14、activation、ios-shortcut-template、transfer-pairing-counts-fixed-rules、top-and-dot）、`report-filter-include-exclude`，以及 `app_zh_TW.arb` 的 `whatsNew440*` 與 `notification*` 用詞。
+- 新增頁面：`record/notification-entry.md`（設定、草稿、一鍵存、轉帳合併、連結既有記錄、常見問題）、`record/notification-rules.md`（帶入規則、標記通知文字、共用 AI、大家的經驗、隱私）；農場／稱號新增 `farm/handbook.md`、`workers.md`、`merchant.md`、`cooperation.md`、`christmas.md`，並更新 `more/badges.md`、`farm/overview.md` 等。修改：`analysis/statistics.md`、`record/auto.md`（iPhone 的截圖自動記帳設定頁在 4.4.0 已移除，改寫為手動建立捷徑）、`record/ai.md`、`more/notifications.md`、`intro.md`、`faq.md`、`sync/web.md`、`changelog.md`（4.4.0）、`docusaurus.config.ts` 頁尾改 4.4.0。
+- **尚未寫（等 App 開發完）**：「合併成多類別、拆回單筆」（App `2026-11-29-merge-unsplit-split-transactions.md`，開發中，What's New 已有項目 `whatsNew440MergeSplit*`）。完成後再補到 `record/split-refund.md` 與 `changelog.md`。
+- 通知記帳圖片共 17 張（`static/img/record/notif-entry-*.png`）：用 App 正式 Flutter 頁面／元件配合虛構資料渲染，1206px 寬，沒有 OS 狀態列，**不是實機或模擬器實拍**；啟用彈窗三張是示意動畫的三個階段。來源腳本 `/Users/andy/BeeCount-manual-tools/sim/manual440/capture_notif_test.dart`（暫放 App `test/zz_manual440_notif_capture_test.dart` 執行後刪除）。
+  - 該腳本依賴三個暫存副本，因為測試環境對「沒指定字型的 TextStyle」會退回只畫方塊的字型：把 `lib/widgets/biz/notification_activation_demo.dart`、`notification_activation_dialog.dart`、`lib/pages/automation/ios_notification_entry_page.dart` 複製成 `test/zz_manual440_demo.dart`、`zz_manual440_dialog.dart`、`zz_manual440_ios.dart`，把相對 import 改成 `package:beecount/…`、demo 的 import 指向副本，並把每個 `TextStyle(` 換成 `TextStyle(fontFamily: 'CaptureTC', `（`DefaultTextStyle(` 要還原）。拍完一併刪除。
+  - 長按選字選單（設為關鍵字／設為帳戶／略過）在測試環境字型會變方塊，所以沒有放圖，只用文字說明。
+  - 智慧記帳頁的「通知記帳」列只在 iOS／Android 才會顯示（程式用 `Platform.isIOS`），測試環境拍不出來，頁面只寫入口路徑、沒放這張圖。
+  - 記帳頁帶入草稿資料的畫面沒有拍，沿用既有記帳頁說明。
+- **iPhone 捷徑段落（`notification-entry.md` 的「iPhone：用捷徑自動化接收通知」）為模擬器實拍**：`record/notif-entry-ios-shortcut-1`～`8`。用現有開機的模擬器「iPhone 18 Pro（iOS 27.0，UDID C8264793…）」，不另開新機。流程：`python3 tool/build_ios_notification_shortcut.py --team None --out <暫存路徑>` 產生模擬器版簽署檔 → 複製到 `~/Library/Developer/CoreSimulator/Devices/<udid>/data/Containers/Shared/AppGroup/<group.com.apple.FileProvider.LocalStorage>/File Provider Storage/`（「檔案 → 我的 iPhone」）→ 在檔案 App 點開 → 捷徑 App 跳出「加入捷徑」。**`shortcuts://import-shortcut?url=` 只收 iCloud 連結，本機網址會顯示「提供的捷徑 URL 無效」**。
+  - 拍到：加入捷徑畫面、編輯畫面（觸發器、LINE 保護、存成待確認動作與三欄位）、「自動化操作」開關、第一次執行的「允許」提示、自動化清單（只裁出自己那一列，因為清單裡有使用者其他的自動化）、App 的通知設定頁（以帳好嗎自己為例）。
+  - **沒拍到**：系統「通知」頁的「通知傳送方式：立即傳送／排定摘要」。這台模擬器的設定首頁沒有「通知」列、該選項也不會出現在 App 的通知頁，且無法輸入中文搜尋，所以第 6 步只有文字與「設定 → 通知 → App」示意圖；文字寫「只有開了排定的通知摘要才會出現」是推論，有真機時請核對。
+  - 允許提示在模擬器顯示英文（「Allow … to run actions from "TallyCheck"?」），圖說已註明中文字樣；若有繁中真機畫面可替換。圖中左上角「◄ 檔案」是系統的返回提示，無法移除。
+  - 拍攝時暫時把狀態列固定為 9:41（已還原）；模擬器上留下匯入的「帳好嗎 通知記帳」捷徑，並已開啟其自動化（不影響使用者原有的自動化）。
+- 農場／稱號 21 張圖與頁面由另一個分身整理，來源為 App `docs/changes/screenshots/` 與自行渲染，圖上的好幣價格是 App 真實畫面，正文不寫數值。
+- 本次一併發現並已在 App 修正（未 commit）：`lib/pages/farm/farm_workers_page.dart` 傳給語系函式的參數順序與產生的簽名（依字母排序）不一致，造成農工「最近的工作」四種紀錄文字亂序（plant／tribute／debt_paid／feed）、阿牛特質顯示成「每 8 小時、最多 3 隻」（實際是每 3 小時、8 隻）、雇用確認視窗的雇用費／日薪／天數錯位。已改成照簽名順序傳，並新增回歸測試 `test/farm/farm_worker_log_text_test.dart` 與 `farm_workers_page_test.dart` 的「說明文字的數字不錯位」。以後新增多參數的語系字串，呼叫端要照產生的簽名（字母序）傳。`preface/tour.md` 尚未列新增的農場導覽。
+- 驗證：`pnpm build` 通過；新頁 14 張圖片在 1024px 寬都載入、無水平溢出。尚未部署、未 commit。
+- 已於 2026-11-29 建置並部署至 `tallycheck-manual` 的 `main`，部署網址 `https://3e833cc0.tallycheck-manual.pages.dev`；正式站 7 個主要頁面與 27 張通知記帳圖片的 SHA-256 皆與本次建置一致；已提交本機 commit，未 push。
