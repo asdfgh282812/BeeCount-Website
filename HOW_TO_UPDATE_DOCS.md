@@ -308,3 +308,18 @@ git push origin main
 - 驗證：`pnpm build` 通過；新頁 14 張圖片在 1024px 寬都載入、無水平溢出。尚未部署、未 commit。
 - 已於 2026-11-29 建置並部署至 `tallycheck-manual` 的 `main`，部署網址 `https://3e833cc0.tallycheck-manual.pages.dev`；正式站 7 個主要頁面與 27 張通知記帳圖片的 SHA-256 皆與本次建置一致；已提交本機 commit，未 push。
 - 已於 2026-11-29 再次建置並部署（變異作物可被偷、拜訪可見範圍、合併／拆回單筆、選字圖片、商人頁描述），部署網址 `https://082e0860.tallycheck-manual.pages.dev`；正式站 8 個頁面與 7 張新圖 SHA-256 與建置一致；已提交本機 commit，未 push。
+
+### 2026-12-03：同步 4.4.1 功能手冊與 12 張示範圖片
+
+- 對照 App（`b17bec51`～`e12742f5`）與 Cloud（`1e135634`～`0369a8d9`）提交、`docs/changes/` 與 `app_zh_TW.arb` 更新手冊文字、連結、更新紀錄與頁尾版本（App 4.4.1）：
+  - 統計報表、資產總覽與股票持股：補 App 報表頂部「收支報表／資產／投資」分段切換、資產與投資圖形化分析與互動趨勢圖，以及月度帳單海報改版與「隱藏金額／隱藏收入」。
+  - 年度回顧與 Web 版：補 App／Web 年度分享海報「隱藏金額」。
+  - AI 聊天與 AI 記帳：補訂閱／股票交易／股票定期定額／分期付款文字記帳、缺漏互動補充視窗（App 結果卡編輯撤銷、Web 草稿確認新增）、移除「AI 不能記股票」舊限制，並補入查詢自己的信用卡結帳日／帳單／回饋與銀行存款利息。
+  - 農場與帳本：補多收作物中途鏟除（未達 5%、10 好幣、不退種子、保留土上設施）、農工「照顧的動物」依動物種類分組全選、每日索討排除大頭菜，以及切換帳本清單顯示共享帳本圖示與成員數。
+- 補入 12 張 4.4.1 示範圖片（以 App 最新 4.4.1 正式 Flutter 頁面與元件配合隔離記憶體 DB 與虛構資料渲染，無 OS 狀態列，**非實機或模擬器實拍**；來源腳本 `/Users/andy/BeeCount-manual-tools/sim/manual441/capture_test.dart`，暫放 App `test/` 執行完已刪除，App repo 維持乾淨）：
+  - `analysis/report-assets-1.png`、`analysis/report-assets-2.png`、`analysis/report-investments-1.png`、`analysis/report-investments-2.png`
+  - `analysis/monthly-poster-441.png`、`analysis/monthly-poster-hidden.png`、`analysis/annual-poster-hidden.png`
+  - `record/ai-clarification-sheet.png`、`record/ai-action-cards.png`
+  - `farm/uproot-plot.png`、`farm/workers-animals-group.png`、`prepare/ledger-picker-shared.png`
+- 重拍備忘：`PortfolioTrendChart` 軸標籤與 `AnnualReportPoster`／`StoryText` 內部分 `TextStyle` 未指定字型，在 Flutter 測試環境會退回方塊字，拍攝時須暫時加上 `fontFamily: 'CaptureTC'` 並在拍完立即 `git checkout` 還原。
+- 已於 2026-12-03 建置並部署至 Cloudflare Pages 專案 `tallycheck-manual` 的 `main`，正式網址 `https://tallycheck-manual.pages.dev`，本次部署網址 `https://afaabe1f.tallycheck-manual.pages.dev`；12 個更新頁面與 12 張新圖的 SHA-256 皆與本次 build 完全一致（24/24），已提交並推送至 `origin/main`。
