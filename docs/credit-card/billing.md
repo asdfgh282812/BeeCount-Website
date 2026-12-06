@@ -144,5 +144,6 @@ description: 看懂信用卡每一期帳單的彙總數字、「可繳款」徽�
 - [設定信用卡](./setup.md)
 - [信用卡繳款](./payment.md)
 - [對帳模式](../reconciliation/mode.md)
+- [AI 自動對帳](../reconciliation/ai.md)
 - [通知與提醒](../more/notifications.md)
 - [外觀](../more/appearance.md)

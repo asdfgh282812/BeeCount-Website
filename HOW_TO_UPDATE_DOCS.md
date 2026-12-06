@@ -323,3 +323,31 @@ git push origin main
   - `farm/uproot-plot.png`、`farm/workers-animals-group.png`、`prepare/ledger-picker-shared.png`
 - 重拍備忘：`PortfolioTrendChart` 軸標籤與 `AnnualReportPoster`／`StoryText` 內部分 `TextStyle` 未指定字型，在 Flutter 測試環境會退回方塊字，拍攝時須暫時加上 `fontFamily: 'CaptureTC'` 並在拍完立即 `git checkout` 還原。
 - 已於 2026-12-03 建置並部署至 Cloudflare Pages 專案 `tallycheck-manual` 的 `main`，正式網址 `https://tallycheck-manual.pages.dev`，本次部署網址 `https://afaabe1f.tallycheck-manual.pages.dev`；12 個更新頁面與 12 張新圖的 SHA-256 皆與本次 build 完全一致（24/24），已提交並推送至 `origin/main`。
+
+### 2026-12-07：同步 4.4.3（農場週稅單、欠稅處罰、動物遞增定價）
+
+- 對照 App（`690e899c`、`feaee187`、`1bc84cb5`、`5b3524be`）與 Cloud（`tax.py`、`tax_v1.json`）、App `docs/changes/2026-12-06-weekly-tax.md`、`2026-12-06-livestock-yield-nerf.md` 與 `app_zh_TW.arb` 的 `farmTax*`、`whatsNew443*` 更新手冊：
+  - 新頁 `farm/tax.md`（週稅單：課稅方式、免稅、新手免稅、欠稅與處罰、Web 唯讀）；`bookkeeping.md`、`market.md`、`livestock.md`、`social.md`、`overview.md`、`faq.md`、`preface/tour.md`、`changelog.md`（4.4.3）同步補入口與說明。
+  - 數字（免稅額 2,000、級距 5/12/20/30/40%、大頭菜 15%、排行榜獎金 20%、欠稅賣價二折、良心值鎖 50）取自 Cloud `tax_v1.json` 與 App 稅單頁實際顯示；營運者可調，頁面已註明以稅單頁為準。
+  - 幫忙放飼料獎勵已改為市價（不再 ×1.1）；手冊原本就寫「依當次作物行情」，只補一句「不再額外加成」。
+- 4 張實拍圖：`farm/tax-tour.png`、`tax-entry.png`、`tax-1.png`、`tax-delinquent.png`，用 iPhone 17 模擬器（iOS 27.2，UDID `51B1DFA6-9873-48F3-8BDF-8D2E5CB3A30A`）裝 App 4.4.3（`com.andy.beecount.dev`）、連示範 Cloud 拍成。
+  - 示範 Cloud 的 `.venv`（指向已不存在的 Python 3.12）壞了，改用 `/opt/homebrew/bin/python3.12` 另建暫存 venv（`pip install -r requirements.txt`），`source demo/env.sh` 後 `alembic upgrade head`、`uvicorn server:app --port 8081`，並用該 venv 跑 `sim/sso_shim.py`；`demo/start.sh` 寫死舊 venv 路徑，要用需先修。
+  - 新模擬器沒有登入過：App 伺服器位址欄用控制工具 `text` 會被擋，且長按貼上不穩；改成用鍵盤逐鍵點（英文鍵盤 → 123 頁面）輸入 `http://localhost:8082`，再按「使用 SSO 登入」並執行 `sim/login_deeplink.sh owner@example.com 51B1DFA6-9873-48F3-8BDF-8D2E5CB3A30A`。`simctl io screenshot` 在這台常拍到舊畫面，看畫面請用控制工具的 screenshot。
+  - 示範帳號原本沒有雲端農場，App 建立流程失敗，直接 `POST /api/v1/game/farm`（帶 `X-Farm-Handbook: 1`、`X-Farm-Mutations: 1`）建立。
+  - 欠稅畫面：用 sqlite 把 `demo.db` 的 `game_farms.state.tax.arrears` 改成 1200，伺服器讀取時扣掉餘額 500，剩 700 欠稅，進稅單頁即出現處罰卡。**這座示範農場目前仍欠稅 700**，要拍其他農場畫面前先把 `arrears` 改回 0（`delinquentSince` 一併刪掉）或 `reset.sh` 重灌。
+  - 拍完已還原狀態列、停掉 8081／8082；模擬器 App 保留登入狀態。
+- 注意：這台機器沒有 `pnpm`，建置用 `npx docusaurus build`（等同 `pnpm build`），已通過。
+- 尚未部署、未 commit。
+
+### 2026-12-07：補 4.4.3 信用卡 AI 自動對帳（漏掉的部分）
+
+- 第一輪只做了農場；使用者指出少了「自動對帳」，對照 App 的 `999e66bb`、`docs/changes/2026-12-06-ai-statement-reconcile.md`、`app_zh_TW.arb` 的 `statementReconcile*`／`whatsNew443AiReconcile*`、`tour_registry.dart`（`cc.reconcile.v2` 新增 `recon.ai` 一步）與 Cloud `POST /api/v1/ai/parse-statement-page` 補寫。
+  - 新頁 `reconciliation/ai.md`（入口、PDF 密碼與 10 頁上限、需雲端視覺 AI 與共享點數、背景處理與待處理中心、結果頁、比對規則、手動合併配對、Web、隱私）；`reconciliation/mode.md`、`credit-card/billing.md`、`record/ai.md`（能力綁定第 4 項「帳單 AI 對帳」）、`faq.md`（2 題）、`preface/tour.md`、`changelog.md`（4.4.3 新增「信用卡」小節）。
+  - 日期容許 ±3 天、單次最多 10 頁、略過重複截圖、寬日期比對（分期與延後回饋）、一對多加總、繳款不參與比對，皆取自 App 變更文件；若程式調整，要回頭改這頁的規則表。
+- 8 張實拍圖（iPhone 17 模擬器 `51B1DFA6-…`）：`reconciliation/ai-entry.png`、`ai-tour.png`、`ai-source.png`、`ai-progress.png`、`ai-ready.png`、`ai-result-1.png`、`ai-result-2.png`、`ai-matched.png`；`ai-tour.png` 同時用在 `preface/tour.md`。
+  - 原本安裝的 Runner.app 早於 `999e66bb`，不含對帳功能；在 `/Users/andy/BeeCount-main/BeeCount-main` 重新 `flutter build ios --simulator --debug`（約 3 分鐘）後 `simctl install`。**不要同時跑兩個 flutter build**，會出現「Xcode build failed due to concurrent builds」。
+  - 帳單來源：用暫存 venv（`pip install pillow`）畫兩頁虛構帳單 PNG（「示範銀行」，非任何真實銀行），`xcrun simctl addmedia` 加進相簿，再用「從相簿選取截圖」選取。
+  - AI：`demo/configure410.py` 把示範帳號的 `ai_config` 設成指向 mock（`127.0.0.1:8090`，BYOK，不扣點）。mock `mockai/server.py` 新增 `statement()`：提示詞含「信用卡對帳單擷取助理」時，依「第 X / Y 頁」回固定 JSON（共 10 筆消費＋1 筆繳款）。要看進度視窗，把 `mockai/mode.json` 的 `delay` 設成 9。**拍完已用 `ai-config-before410.json` 還原 `ai_config`、停掉 8081／8082／8090。**
+  - 場景：國泰世華 合併帳單 2026/11/06–12/05（App 8 筆 4,735），帳單 4,920；結果為已吻合 6、待處理 5（屈臣氏差 20、迷客夏記在上一期、全家與 Uber Eats 帳單有 App 沒有、日式拉麵 App 有帳單沒有）、其他 1（繳款）。示範帳號沒有國外交易，所以「少記手續費」「手續費不同」兩種情況沒有截圖。
+  - 結果頁沒拍到「全部標為已確認」之後的畫面（按下去會真的改示範資料的確認狀態，沒有按）；合併配對視窗被浮動的蜜蜂按鈕擋住「尚差」，未採用。
+- 尚未部署、未 commit。
