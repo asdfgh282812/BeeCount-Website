@@ -351,3 +351,15 @@ git push origin main
   - 場景：國泰世華 合併帳單 2026/11/06–12/05（App 8 筆 4,735），帳單 4,920；結果為已吻合 6、待處理 5（屈臣氏差 20、迷客夏記在上一期、全家與 Uber Eats 帳單有 App 沒有、日式拉麵 App 有帳單沒有）、其他 1（繳款）。示範帳號沒有國外交易，所以「少記手續費」「手續費不同」兩種情況沒有截圖。
   - 結果頁沒拍到「全部標為已確認」之後的畫面（按下去會真的改示範資料的確認狀態，沒有按）；合併配對視窗被浮動的蜜蜂按鈕擋住「尚差」，未採用。
 - 尚未部署、未 commit。
+
+### 2026-12-10：同步 4.4.4 專案分類子預算改版與已結束期間報表
+
+- 對照 App `docs/changes/2026-12-10-project-category-budget-redesign.md`、`2026-12-10-project-category-budget-cute-icon.md`、`2026-12-10-report-unfinished-period-guard.md` 更新：
+  - `prepare/project.md`「分類子預算」改成新流程（只列已設定的支出分類、新增分類、頂端分配摘要、額度必填、✕ 移除），並加 4.4.4 改版說明。
+  - `analysis/statistics.md`：月度帳單選單改為最近 12 個已結束月份（沒有「本月」）；每月／每年報表進行中的那一期不顯示分享。
+  - `analysis/annual.md`：年度帳單預設看去年、年份只列已結束的年度、不能提前看今年；Web 也只列已結束年度，沒有時顯示「資料還不夠生成報告」。
+  - `changelog.md` 4.4.4 新增「專案與報表」小節。
+- 重拍 `static/img/prepare/project-5.png`（iPhone 17 模擬器 `51B1DFA6-…`，示範專案「日本旅遊」，4 個子預算合計 60,000 / 60,000）。App 要用含新頁面的建置：`flutter build ios --simulator --debug --flavor Runner`（沙箱外跑），`simctl install` 後從「規劃 → 日本旅遊 → 右上齒輪」進入；頁面是卡片式彈出，轉場中截圖會是舊畫面，要等約 3 秒再截。
+- 沒有 `pnpm`，建置用 `npx docusaurus build`，已通過。
+- 注意：工作樹裡另有通知記帳（`record/notification-*.md`、`notif-entry-*.png`、`changelog.md` 的通知段落）的未 commit 修改，不是這一輪改的。
+- 尚未部署、未 commit。
