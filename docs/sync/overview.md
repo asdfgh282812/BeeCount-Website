@@ -15,7 +15,7 @@ description: 帳好嗎如何用帳好嗎 Cloud 讓手機與網頁共用同一份
 
 - 手機、平板、網頁看到的是同一份資料，不會有「哪一台才是最新」的問題。
 - 換機、重灌都不怕資料遺失。
-- 家人或朋友可以一起用同一本帳，見[共享帳本](./shared-ledger.md)。
+- 家人或朋友可以一起用同一本帳，見[共享帳本](../share/shared-ledger.md)。
 
 為了確保只有被允許的人使用，App 會在背景確認登入狀態與授權金鑰，見[授權金鑰](./license.md)。
 
@@ -98,7 +98,7 @@ Web 直接讀取伺服器上的資料，所以不需要另外同步。想確認�
 - [變更伺服器](./change-server.md)
 - [授權金鑰](./license.md)
 - [Web 版](./web.md)
-- [共享帳本](./shared-ledger.md)
+- [共享帳本](../share/shared-ledger.md)
 - [裝置與安全](./devices.md)
 - [其他備份方式](./other-backup.md)
 - [匯入與匯出](../more/data.md)

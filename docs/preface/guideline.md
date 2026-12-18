@@ -35,7 +35,7 @@ description: 手冊裡符號與按鈕的寫法、建議的上手順序，以及�
 | 刷信用卡、看帳單 | 一個「信用卡」類型的帳戶，並設好結帳日與繳款日 | [設定信用卡](../credit-card/setup.md) |
 | 記股票買賣、看持股 | 一個投資理財帳戶 | [股票持股](../invest/overview.md) |
 | 預算 | 一個專案（預算設在「規劃」分頁的專案裡）與分類 | [預算](../prepare/budget.md) |
-| 跟朋友共用帳本 | 雙方都有帳號與授權 | [共享帳本](../sync/shared-ledger.md) |
+| 跟朋友共用帳本 | 雙方都有帳號與授權 | [共享帳本](../share/shared-ledger.md) |
 | AI 記帳 | 先設定 AI 服務 | [AI 記帳](../record/ai.md) |
 | 玩農場 | 登入**帳好嗎 Cloud** 的帳號 | [農場](../farm/overview.md) |
 

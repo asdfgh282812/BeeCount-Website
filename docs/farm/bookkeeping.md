@@ -149,5 +149,5 @@ description: 每天記帳補水壺，每週依記帳表現領好幣；支持者�
 - [農場總覽](./overview.md)
 - [田地玩法：播種、照顧、收成](./gameplay.md)
 - [社交：拜訪、偷菜與排行榜](./social.md)
-- [共享帳本](../sync/shared-ledger.md)
+- [共享帳本](../share/shared-ledger.md)
 - [記第一筆帳](../record/first-record.md)
